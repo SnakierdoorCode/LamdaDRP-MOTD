@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LamdaDRP // Briefing</title>
+<style>
+  :root{
+    --bg:#0d0f0d;
+    --panel:#151815;
+    --panel-2:#1a1d1a;
+    --line:#3a3f3a;
+    --text:#c9cdc7;
+    --text-dim:#7d8279;
+    --accent:#e8722c;
+    --accent-dim:#8a4419;
+    --danger:#d64545;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Consolas','Share Tech Mono',monospace;
+    font-size:14px;
+    line-height:1.5;
+  }
+  a{color:var(--accent);}
+
+  .hazard{
+    height:10px;
+    background:repeating-linear-gradient(
+      45deg,
+      var(--accent),
+      var(--accent) 12px,
+      #16180f 12px,
+      #16180f 24px
+    );
+  }
+
+  header{
+    background:var(--panel);
+    border-bottom:2px solid var(--accent-dim);
+    padding:28px 40px 22px;
+    display:flex;
+    align-items:center;
+    gap:24px;
+  }
+  header img{
+    height:64px;
+    width:64px;
+    object-fit:contain;
+  }
+  header .title-block h1{
+    margin:0;
+    font-family:'Oswald','Arial Narrow',sans-serif;
+    font-weight:600;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:30px;
+    color:#f2f2ee;
+  }
+  header .title-block h1 span{color:var(--accent);}
+  header .title-block p{
+    margin:4px 0 0;
+    color:var(--text-dim);
+    letter-spacing:2px;
+    font-size:11px;
+    text-transform:uppercase;
+  }
+
+  .layout{
+    display:flex;
+    min-height:calc(100vh - 124px);
+  }
+
+  nav{
+    width:210px;
+    flex-shrink:0;
+    background:var(--panel);
+    border-right:1px solid var(--line);
+    padding:20px 0;
+  }
+  nav .nav-label{
+    padding:6px 20px;
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    margin-top:10px;
+  }
+  nav a.nav-link{
+    display:block;
+    padding:9px 20px;
+    color:var(--text);
+    text-decoration:none;
+    font-size:12.5px;
+    border-left:3px solid transparent;
+  }
+  nav a.nav-link:hover{
+    background:var(--panel-2);
+    border-left:3px solid var(--accent);
+    color:#fff;
+  }
+
+  main{
+    flex:1;
+    padding:36px 48px 80px;
+    max-width:900px;
+  }
+
+  section{scroll-margin-top:20px;margin-bottom:46px;}
+
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .sec-num{
+    font-family:'Oswald',sans-serif;
+    color:var(--accent-dim);
+    font-size:34px;
+    font-weight:600;
+  }
+  h2{
+    font-family:'Oswald','Arial Narrow',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:19px;
+    color:#f2f2ee;
+    margin:0;
+  }
+
+  .rule-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent-dim);
+    padding:14px 18px;
+    margin-bottom:10px;
+  }
+  .rule-card .rule-tag{
+    color:var(--accent);
+    font-weight:bold;
+    margin-right:8px;
+  }
+  .rule-card.severe{border-left-color:var(--danger);}
+  .rule-card.severe .rule-tag{color:var(--danger);}
+
+  .job-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .job-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .job-card h3{
+    margin:0 0 8px;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:1px;
+    color:var(--accent);
+    font-size:14px;
+    text-transform:uppercase;
+  }
+  .job-card ul{margin:0;padding-left:18px;}
+  .job-card li{margin-bottom:4px;}
+
+  .callout{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent-dim);
+    padding:12px 16px;
+    color:var(--text-dim);
+    font-size:12.5px;
+  }
+  .callout strong{color:var(--accent);}
+
+  footer{
+    text-align:center;
+    padding:22px;
+    color:var(--text-dim);
+    font-size:11px;
+    letter-spacing:1px;
+    border-top:1px solid var(--line);
+  }
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--line);}
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+
+<header>
+  <img src="assets/logo.png" alt="LamdaDRP Logo" onerror="this.style.display='none'">
+  <div class="title-block">
+    <h1>Lamda<span>DRP</span></h1>
+    <p>Server Briefing &mdash; Read Before Deployment</p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav>
+    <div class="nav-label">Briefing Index</div>
+    <a class="nav-link" href="#general">01 — General Rules</a>
+    <a class="nav-link" href="#rdm">02 — RDM / RDA</a>
+    <a class="nav-link" href="#nlr">03 — NLR</a>
+    <a class="nav-link" href="#raiding">04 — Raiding / Base</a>
+    <a class="nav-link" href="#roleplay">05 — Roleplay Conduct</a>
+    <a class="nav-link" href="#jobs">06 — Job Rules</a>
+    <a class="nav-link" href="#admin">07 — Staff &amp; Reports</a>
+  </nav>
+
+  <main>
+
+    <section id="general">
+      <div class="sec-head"><span class="sec-num">01</span><h2>General Rules</h2></div>
+      <div class="rule-card"><span class="rule-tag">G1</span>No cheating, exploiting, or using third-party scripts of any kind.</div>
+      <div class="rule-card"><span class="rule-tag">G2</span>No racism, homophobia, slurs, or harassment in chat or voice.</div>
+      <div class="rule-card"><span class="rule-tag">G3</span>Advertising other servers or communities will result in a ban.</div>
+      <div class="rule-card"><span class="rule-tag">G4</span>Mic spam, earrape, or disruptive soundboards are not tolerated.</div>
+      <div class="rule-card"><span class="rule-tag">G5</span>Staff decisions are final in the moment. Use <code>/report</code> to dispute after the fact.</div>
+    </section>
+
+    <section id="rdm">
+      <div class="sec-head"><span class="sec-num">02</span><h2>RDM &amp; RDA</h2></div>
+      <div class="rule-card severe"><span class="rule-tag">R1</span>RDM (Random Death Match) — killing a player without valid roleplay reason — is strictly forbidden.</div>
+      <div class="rule-card severe"><span class="rule-tag">R2</span>RDA (Random Arrest) — arresting or detaining a player without cause as Police/PD — is forbidden.</div>
+      <div class="rule-card"><span class="rule-tag">R3</span>A verbal or clear in-game reason must always precede an arrest or kill (demands, warnings, raid initiation, etc).</div>
+      <div class="rule-card"><span class="rule-tag">R4</span>Mass RDM (killing 3+ uninvolved players) is an instant ban, no warning.</div>
+      <div class="rule-card"><span class="rule-tag">R5</span>Fail RP kills — killing someone for a reason that doesn't make in-character sense — count as RDM.</div>
+    </section>
+
+    <section id="nlr">
+      <div class="sec-head"><span class="sec-num">03</span><h2>New Life Rule (NLR)</h2></div>
+      <div class="rule-card"><span class="rule-tag">N1</span>After death you lose all memory of the events, people, and location surrounding your death.</div>
+      <div class="rule-card"><span class="rule-tag">N2</span>You may not return to the scene of your death, or to your killer, for at least 5 minutes.</div>
+      <div class="rule-card"><span class="rule-tag">N3</span>You may not retrieve items or a base you lost as a direct result of that death until the round or NLR timer resets.</div>
+      <div class="rule-card severe"><span class="rule-tag">N4</span>Metagaming (using out-of-character knowledge, e.g. Discord/spectator info, in-character) is a bannable NLR violation.</div>
+    </section>
+
+    <section id="raiding">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Raiding &amp; Base Rules</h2></div>
+      <div class="rule-card"><span class="rule-tag">B1</span>A base must have a functioning, working fading door or purchasable door to be raid-protected.</div>
+      <div class="rule-card"><span class="rule-tag">B2</span>Raiders must knock, or clearly announce a raid, before breaching &mdash; no silent breaching.</div>
+      <div class="rule-card"><span class="rule-tag">B3</span>No-collide fading doors, prop-block stacking exploits, and unraidable bases (1x1 fading door mazes) are forbidden.</div>
+      <div class="rule-card"><span class="rule-tag">B4</span>You may only raid a base if you have valid in-character motive (gang war, debt, job duty, etc).</div>
+      <div class="rule-card"><span class="rule-tag">B5</span>Prop surfing, prop pushing to trap players, and prop climbing exploits are forbidden.</div>
+    </section>
+
+    <section id="roleplay">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Roleplay Conduct</h2></div>
+      <div class="rule-card"><span class="rule-tag">P1</span>Stay in character during active roleplay scenarios. Breaking character to gain an advantage is FailRP.</div>
+      <div class="rule-card"><span class="rule-tag">P2</span>Combat logging (disconnecting to avoid death, arrest, or a raid) is a bannable offense.</div>
+      <div class="rule-card"><span class="rule-tag">P3</span>Fear RP applies &mdash; if a gun is pointed at you and demands are made, comply realistically or accept the risk of being shot.</div>
+      <div class="rule-card"><span class="rule-tag">P4</span>Do not build in a way that breaks immersion (troll builds, offensive builds, prop minging).</div>
+    </section>
+
+    <section id="jobs">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Job Rules</h2></div>
+
+      <div class="job-grid">
+        <div class="job-card">
+          <h3>Police / PD</h3>
+          <ul>
+            <li>May only arrest with valid, stated cause.</li>
+            <li>Must give at least one warning before lethal force, unless fired upon first.</li>
+            <li>Cannot raid without a warrant reason (drug bust, gang activity, etc).</li>
+            <li>Corruption RP requires believable in-character setup.</li>
+          </ul>
+        </div>
+        <div class="job-card">
+          <h3>Mayor</h3>
+          <ul>
+            <li>Laws passed must be reasonable and announced publicly.</li>
+            <li>Cannot abuse pay-raise or law tools to grief the server.</li>
+            <li>Should remain active and involved in city RP.</li>
+          </ul>
+        </div>
+        <div class="job-card">
+          <h3>Gangster / Criminal</h3>
+          <ul>
+            <li>Gang wars need clear in-character buildup, not surprise mass RDM.</li>
+            <li>Drug labs/printers must be raidable, not hidden in unreachable spots.</li>
+            <li>No cop-baiting purely to bait a chase with no RP value.</li>
+          </ul>
+        </div>
+        <div class="job-card">
+          <h3>Medic</h3>
+          <ul>
+            <li>Cannot refuse to heal based on OOC bias.</li>
+            <li>Charging for healing must follow server pricing, not arbitrary amounts.</li>
+            <li>No healing during an active raid you're not involved in unless hired.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Staff &amp; Reports</h2></div>
+      <div class="rule-card"><span class="rule-tag">S1</span>Use <code>/report [reason]</code> in-game or open a ticket on Discord for rule violations.</div>
+      <div class="rule-card"><span class="rule-tag">S2</span>Do not @ staff repeatedly or demand instant sits &mdash; all reports are queued and reviewed.</div>
+      <div class="rule-card"><span class="rule-tag">S3</span>Falsely reporting another player (troll reports) may result in punishment.</div>
+      <div class="callout">
+        <strong>Note:</strong> Ignorance of these rules is not a valid defense in a sit. You are expected to read this briefing in full before joining active roleplay.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="hazard"></div>
+<footer>LAMDADRP &mdash; SERVER BRIEFING DOCUMENT &mdash; SUBJECT TO REVISION WITHOUT NOTICE</footer>
+
+</body>
+</html>
